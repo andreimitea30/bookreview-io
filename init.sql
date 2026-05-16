@@ -22,7 +22,6 @@ CREATE TABLE IF NOT EXISTS reviews (
     FOREIGN KEY (book_id) REFERENCES books(id)
 );
 
--- Seed books
 INSERT INTO books (title, author, description) VALUES
 ('The Great Gatsby', 'F. Scott Fitzgerald', 'A story of wealth, ambition, and the American dream.'),
 ('To Kill a Mockingbird', 'Harper Lee', 'A powerful story of racial injustice and moral growth.'),

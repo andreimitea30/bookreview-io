@@ -28,8 +28,6 @@ def get_db():
                 raise
 
 
-# ── Books ──────────────────────────────────────────────────────────────────
-
 @app.route('/books', methods=['GET'])
 def get_books():
     search = request.args.get('q', '')
@@ -58,8 +56,6 @@ def get_book(book_id):
         return jsonify({'error': 'Book not found'}), 404
     return jsonify(book), 200
 
-
-# ── Reviews ────────────────────────────────────────────────────────────────
 
 @app.route('/books/<int:book_id>/reviews', methods=['GET'])
 def get_reviews(book_id):
@@ -91,7 +87,6 @@ def create_review():
 
     conn = get_db()
     with conn.cursor() as cursor:
-        # Check book exists
         cursor.execute('SELECT id FROM books WHERE id = %s', (book_id,))
         if not cursor.fetchone():
             conn.close()
@@ -103,7 +98,6 @@ def create_review():
         )
         review_id = cursor.lastrowid
 
-        # Recalculate average in DB
         cursor.execute(
             'SELECT AVG(rating) as avg_r, COUNT(*) as cnt FROM reviews WHERE book_id = %s',
             (book_id,)
